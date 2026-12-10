@@ -147,6 +147,16 @@
    "last_seen": "2026-12-09",
    "iis": true,
    "dotnet": []
+  },
+  {
+   "asset_id": "00000000-0000-4000-8000-000000000009",
+   "asset": "demo-iis-09",
+   "ip": "10.0.0.19",
+   "last_seen": "2026-12-05",
+   "iis": true,
+   "iis_version": "10.0",
+   "dotnet_detected": true,
+   "dotnet": []
   }
  ],
  "findings": [
@@ -201,6 +211,10 @@
   "00000000-0000-4000-8000-000000000008": {
    "acr": 7,
    "aes": null
+  },
+  "00000000-0000-4000-8000-000000000009": {
+   "acr": 8,
+   "aes": 690
   }
  },
  "mitigation": "As an interim mitigation, set Switch.System.IO.UseLegacyPathHandling to false in the application configuration; setting the ASP.NET target framework to 4.6.2 or later also disables legacy path handling.",

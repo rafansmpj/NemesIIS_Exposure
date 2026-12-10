@@ -17,8 +17,13 @@ Everything here is implemented in `scripts/render.py` (`classify`, `kpis`, `post
 | `remediated` | CVE findings exist and all are FIXED | Green #71FFC6 |
 | `likely_iis` | a .NET install's build is below the fixed build for its branch **and** IIS is present | Orange #FF8837 |
 | `likely` | same, IIS not detected | Yellow #E7FF00 |
+| `likely_iis` / `likely` (basis `prepatch`) | .NET present (`dotnet` or `dotnet_detected`), no build to compare (none parsed, or only `unknown` / `verify35` verdicts), and last seen **before** the patch release | as above |
 | `verify` | no parsed build, unsupported branch, or a 3.5 build whose fix depends on the Windows release | Purple #BB8FF2 |
 | `patched` | every parsed build is at or above the fixed build | Blue #4EA5FF |
+
+Every asset also carries `basis`: `plugin` (confirmed/remediated), `version` (build compared) or `prepatch` (inferred from a scan older than the fix). The dashboard shows it under the status and explains it in the drawer; `assets_<stamp>.csv` has a `basis` column; the KPI *Likely from pre-patch scan* counts `prepatch`.
+
+Why `prepatch` is safe to call likely: the fix did not exist before 2026-12-08, so any .NET install Tenable observed before then was unpatched at that moment. It can have been patched since, which is why the action says to rescan with credentials. Unsupported branches (4.0–4.6.1) are not inferred this way: they are only reached if a build was parsed, and then they stay `verify`.
 
 `confirmed` and `remediated` are checked before version logic: a plugin verdict always beats a version estimate.
 

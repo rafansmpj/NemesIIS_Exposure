@@ -15,6 +15,7 @@ Use `python3 scripts/bump_version.py <major|minor|patch> "summary"` to bump all 
 
 | Version | Date | Status | Summary |
 |---------|------|--------|---------|
+| 1.1.0 | 2026-12-10 | Released | Pre-patch inference: last-seen lookup for IIS hosts with unknown .NET build |
 | 1.0.0 | 2026-12-10 | Released | Initial release: NemesIIS exposure, risk and remediation follow-up from the Tenable MCP |
 
 ---
@@ -26,6 +27,18 @@ Use `python3 scripts/bump_version.py <major|minor|patch> "summary"` to bump all 
 ### Fixed
 
 ---
+
+## [1.1.0] — 2026-12-10
+
+### Added
+- Last-seen lookup for every IIS host without a .NET build (`workbenches_get_asset_vulnerability_details`, plugin 51351 then 139615).
+- Pre-patch inference: .NET present, build unknown, last seen before 2026-12-08 → *Likely — IIS / Likely*, basis `prepatch`.
+- `basis` per asset (CVE plugin / .NET build / pre-patch scan) in the table, drawer and `assets_<stamp>.csv`; KPI *Likely from pre-patch scan*.
+- Demo host `demo-iis-09` and three new test assertions.
+### Changed
+- Verdict sentence states how many likely assets rest on a pre-patch scan.
+- Trend chart padding so run labels are not clipped.
+
 
 ## [1.0.0] — 2026-12-10
 

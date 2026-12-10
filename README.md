@@ -2,7 +2,7 @@
 
 A Claude skill for Claude Desktop / claude.ai and Claude Code that works with the Tenable Hexa AI MCP to answer one question for a security team — **are we vulnerable to NemesIIS, how much risk is it, and how do we fix it?** — and to follow the answer run after run until the exposure is gone.
 
-**Version 1.0.0** · see [CHANGELOG](CHANGELOG.md)
+**Version 1.1.0** · see [CHANGELOG](CHANGELOG.md)
 
 ## What it does
 
@@ -11,6 +11,7 @@ NemesIIS (CVE-2026-142748) is a code-injection flaw in how the ASP.NET runtime o
 The skill builds an interactive dashboard from Tenable data only:
 
 - **Confirmed or likely, per asset.** An asset is *Confirmed* when any Tenable plugin for the CVE reports an open finding (396343 remote direct check, 396258 .NET December 2026, 395725 Windows Server 2016 cumulative update, 115901 WAS). Before scans pick up those plugins, it is *Likely vulnerable* when the .NET Framework build from plugin 51351 is below the fixed build for its branch. IIS presence (plugin 139615) splits that into *Likely — IIS*, the attack surface NemesIIS needs, and *Likely — no IIS seen*.
+- **Pre-patch inference for IIS hosts.** Tenable returns .NET build text for only 10 hosts per plugin. For every other IIS host the skill looks up when Tenable last scanned it: a host last seen before 2026-12-08 was unpatched at that scan, so it is shown as *Likely — IIS (basis: pre-patch scan)* instead of unknown. Each asset shows the basis of its status: CVE plugin, .NET build or pre-patch scan.
 - **Not assessed since patch.** Assets whose last scan predates 2026-12-08 are flagged, because no check for this CVE existed then. A missing finding there means "not assessed", not "safe".
 - **Risk and priority.** Each asset is ranked by status, ACR, AES, IIS presence and SLA, so the IIS server with ACR 9 / AES 800 comes before a workstation. The posture is CRITICAL, HIGH, GUARDED or CONTROLLED.
 - **Fix and mitigation.** Target build per .NET branch (3.5, 4.6.2–4.7.2, 4.8, 4.8.1), Tenable's KB list, restart, the interim mitigation (`Switch.System.IO.UseLegacyPathHandling=false`) and how to validate with a re-scan.
@@ -95,7 +96,7 @@ All data is read through the Tenable MCP connected to your Claude environment. T
 
 ## Known limitations
 
-- **10-host cap on plugin output.** `workbenches_get_vulnerability_outputs` returns at most 10 hosts per plugin, so on most tenants the .NET build is known only for a sample. The other .NET assets show **Unknown — verify** until a credentialed scan after 2026-12-08 produces CVE plugin findings, which then take over automatically. The dashboard states how many builds were known.
+- **10-host cap on plugin output.** `workbenches_get_vulnerability_outputs` returns at most 10 hosts per plugin, so on most tenants the .NET build is known only for a sample. IIS hosts get a last-seen lookup (about one Tenable call per IIS host) and those scanned before the patch become *Likely — IIS*. The other .NET assets show **Unknown — verify** until a credentialed scan after 2026-12-08 produces CVE plugin findings, which then take over automatically. The dashboard states how many builds were known.
 - **Version-based status is an estimate.** Confirm it with credentialed plugin 396258. For .NET 3.5 the fixed build depends on the Windows release, so builds between .8990 and .9191 show *Unknown — verify*.
 - **IIS detection needs credentials.** Plugin 139615 is a local check; uncredentialed hosts may run IIS without it showing.
 - **Fixed dates.** Tenable One returns no dates. A fixed date needs the Workbenches export, which fails on some tenants; the tracker then shows "Fixed — no date".

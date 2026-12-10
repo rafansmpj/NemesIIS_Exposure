@@ -163,22 +163,29 @@ def classify(ds, sla_days, today):
         opens = [f for f in a["findings"] if f["open"]]
         fixeds = [f for f in a["findings"] if not f["open"]]
         verdicts = {i["verdict"] for i in a["dotnet"]}
+        ls = d(a["last_seen"])
+        has_dotnet = bool(a["dotnet"]) or bool(a.get("dotnet_detected"))
+        build_unknown = (not a["dotnet"]) or verdicts <= {"unknown", "verify35"}
+        basis = ""
         if opens:
-            status = "confirmed"
+            status, basis = "confirmed", "plugin"
         elif fixeds:
-            status = "remediated"
+            status, basis = "remediated", "plugin"
         elif "vulnerable" in verdicts:
-            status = "likely_iis" if a["iis"] else "likely"
+            status, basis = ("likely_iis" if a["iis"] else "likely"), "version"
+        elif has_dotnet and build_unknown and ls and ls < patch_date:
+            # .NET seen, build unknown, last scanned before the fix existed: it was unpatched at scan time
+            status, basis = ("likely_iis" if a["iis"] else "likely"), "prepatch"
         elif verdicts & {"unknown", "unsupported", "verify35"} or (not a["dotnet"]):
             status = "verify"
         else:
-            status = "patched"
+            status, basis = "patched", "version"
         a["status"] = status
-        ls = d(a["last_seen"])
+        a["basis"] = basis
         # stale only when Tenable gave a last-seen date older than the patch; no date = unknown, not stale
         a["stale"] = bool(status not in ("confirmed", "remediated") and ls and ls < patch_date)
         targets = sorted({i["target"] for i in a["dotnet"] if i.get("target")})
-        a["target"] = ", ".join(targets)
+        a["target"] = ", ".join(targets) or ("Dec 8, 2026 update (branch unknown)" if basis == "prepatch" else "")
         a["dotnet_versions"] = ", ".join(sorted({(i.get("full_version") or i.get("version") or "") for i in a["dotnet"]} - {""}))
         if status in ("likely_iis", "likely"):
             due = patch_date + dt.timedelta(days=sla_days)
@@ -214,6 +221,7 @@ def kpis(assets, findings, sla_days):
         "confirmed": c["confirmed"], "likely_iis": c["likely_iis"], "likely": c["likely"],
         "verify": c["verify"], "remediated": c["remediated"], "patched": c["patched"],
         "not_assessed": sum(1 for a in assets if a["stale"]),
+        "prepatch_inferred": sum(1 for a in assets if a.get("basis") == "prepatch"),
         "open_findings": len(opens), "fixed_findings": len(fixed),
         "past_sla": sum(1 for a in assets if a["past_sla"]),
         "remediation_rate": round(100 * len(fixed) / (len(fixed) + len(opens)), 1) if (fixed or opens) else None,
@@ -406,7 +414,7 @@ def main():
     json.dump(runs, open(hist_path, "w"), indent=1, default=str)
     json.dump(entry, open(os.path.join(a.outdir, names["run"]), "w"), indent=1, default=str)
     write_csv(os.path.join(a.outdir, names["assets_csv"]), assets,
-              ["asset", "asset_id", "ip", "status", "iis", "iis_version", "dotnet_versions", "target", "acr", "aes",
+              ["asset", "asset_id", "ip", "status", "basis", "iis", "iis_version", "dotnet_versions", "target", "acr", "aes",
                "max_vpr", "last_seen", "stale", "due", "past_sla", "priority"])
     write_csv(os.path.join(a.outdir, names["findings_csv"]), findings,
               ["asset", "asset_id", "ip", "plugin_id", "plugin_name", "product", "state", "first_seen",
@@ -429,7 +437,7 @@ def main():
     json.dump(latest, open(latest_path, "w"), indent=1)
 
     print(f"assets={len(assets)} findings={len(findings)} plugins={len(plugins)}")
-    print(f"posture={pos} " + " ".join(f"{s}={k[s]}" for s in ORDER) + f" not_assessed={k['not_assessed']} past_sla={k['past_sla']}")
+    print(f"posture={pos} " + " ".join(f"{s}={k[s]}" for s in ORDER) + f" not_assessed={k['not_assessed']} prepatch_inferred={k['prepatch_inferred']} past_sla={k['past_sla']}")
     sc = ["acr" if any(x["acr"] is not None for x in assets) else "", "aes" if any(x["aes"] is not None for x in assets) else "",
           "vpr" if any(p.get("vpr") for p in plugins.values()) else ""]
     print("scores=" + (",".join(s for s in sc if s) or "none"))
