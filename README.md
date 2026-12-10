@@ -21,8 +21,6 @@ The skill builds an interactive dashboard from Tenable data only:
 
 ![Dashboard overview (fictional demo data)](docs/dashboard_overview.png)
 
-![Follow-up view (fictional demo data)](docs/dashboard_followup.png)
-
 Audience: CISO, Security Managers, Vulnerability Management, Infrastructure / Windows teams, MSSP partners and Channel SEs.
 
 ## Quick Start (5 minutes)
