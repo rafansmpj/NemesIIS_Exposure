@@ -1,0 +1,34 @@
+name: "NemesIIS Exposure"
+author: "Rafael Mello - Tenable Senior Security Engineer"
+description: >
+  NemesIIS (CVE-2026-142748) exposure, risk and remediation follow-up dashboard built only from the Tenable MCP.
+  Answers "are we vulnerable?" per asset: confirmed by the CVE plugins (396343 direct check, 396258 .NET December 2026,
+  395725 Windows Server 2016 cumulative, 115901 WAS), or likely vulnerable from the .NET Framework build (plugin 51351)
+  against the fixed builds, weighted by IIS presence (plugin 139615), ACR, AES and VPR. Flags assets not assessed since
+  the patch release, ranks the work by priority, and shows the fix (target build per branch, KBs, restart) and the interim
+  mitigation (UseLegacyPathHandling=false). Standalone dark HTML dashboard with an EN/PT toggle, CSV exports and a history
+  ledger, so every run is compared with the last (new, resolved, regressed, still exposed, no longer reported). Read-only.
+version: "1.0.0"
+license: "MIT"
+type: "skill"
+tier: "unreviewed"
+tags:
+  - "tenable-one"
+  - "tenable-vm"
+  - "cve-2026-142748"
+  - "nemesiis"
+  - "dotnet-framework"
+  - "iis"
+  - "asp-net"
+  - "rce"
+  - "exposure-management"
+  - "vulnerability-response"
+  - "remediation-tracking"
+  - "follow-up"
+  - "executive-dashboard"
+  - "claude-code"
+framework: "Claude Code SKILL"
+integrations:
+  - "Tenable"
+  - "Anthropic"
+date_added: 2026-12-10

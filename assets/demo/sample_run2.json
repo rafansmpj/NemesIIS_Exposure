@@ -1,0 +1,232 @@
+{
+ "cve": "CVE-2026-142748",
+ "patch_published": "2026-12-08",
+ "vuln_published": "2026-12-07",
+ "plugins": [
+  {
+   "plugin_id": 396343,
+   "name": "Microsoft .NET Framework Remote Code Execution (NemesIIS) (Direct Check)",
+   "product": "VM",
+   "family": "Web Servers",
+   "scan_type": "remote",
+   "vpr": 9.2,
+   "cvss3": 9.8,
+   "exploit_available": true,
+   "role": "vulnerable"
+  },
+  {
+   "plugin_id": 396258,
+   "name": "Security Updates for Microsoft .NET Framework (December 2026)",
+   "product": "VM",
+   "family": "Windows : Microsoft Bulletins",
+   "scan_type": "local",
+   "vpr": 9.2,
+   "cvss3": 9.8,
+   "role": "vulnerable"
+  },
+  {
+   "plugin_id": 395725,
+   "name": "KB5134786: Windows 10 Version 1607 / Windows Server 2016 Security Update (December 2026)",
+   "product": "VM",
+   "family": "Windows : Microsoft Bulletins",
+   "scan_type": "local",
+   "vpr": 9.2,
+   "cvss3": 9.8,
+   "role": "vulnerable"
+  },
+  {
+   "plugin_id": 115901,
+   "name": "Microsoft .NET Framework Remote Code Execution (NemesIIS)",
+   "product": "WAS",
+   "family": "Component Vulnerability",
+   "scan_type": "check_based",
+   "vpr": null,
+   "cvss3": 9.8,
+   "exploit_available": true,
+   "role": "vulnerable"
+  }
+ ],
+ "inventory": [
+  {
+   "asset_id": "00000000-0000-4000-8000-000000000001",
+   "asset": "demo-web-01",
+   "ip": "10.0.0.11",
+   "last_seen": "2026-12-17",
+   "iis": true,
+   "iis_version": "10.0",
+   "dotnet": [
+    {
+     "version": "4.8",
+     "full_version": "4.8.04813"
+    }
+   ]
+  },
+  {
+   "asset_id": "00000000-0000-4000-8000-000000000002",
+   "asset": "demo-web-02",
+   "ip": "10.0.0.12",
+   "last_seen": "2026-12-17",
+   "iis": true,
+   "iis_version": "10.0",
+   "dotnet": [
+    {
+     "version": "4.8.1",
+     "full_version": "4.8.09037"
+    }
+   ]
+  },
+  {
+   "asset_id": "00000000-0000-4000-8000-000000000003",
+   "asset": "demo-app-03",
+   "ip": "10.0.0.13",
+   "last_seen": "2026-12-17",
+   "iis": null,
+   "dotnet": [
+    {
+     "version": "4.8",
+     "full_version": "4.8.04813"
+    }
+   ]
+  },
+  {
+   "asset_id": "00000000-0000-4000-8000-000000000004",
+   "asset": "demo-sql-04",
+   "ip": "10.0.0.14",
+   "last_seen": "2026-12-17",
+   "iis": null,
+   "dotnet": [
+    {
+     "version": "4.6.2",
+     "full_version": "4.6.01586"
+    }
+   ]
+  },
+  {
+   "asset_id": "00000000-0000-4000-8000-000000000006",
+   "asset": "demo-ws-06",
+   "ip": "10.0.0.16",
+   "last_seen": "2026-12-17",
+   "iis": null,
+   "dotnet": [
+    {
+     "version": "4.8.1",
+     "full_version": "4.8.09366"
+    }
+   ]
+  },
+  {
+   "asset_id": "00000000-0000-4000-8000-000000000007",
+   "asset": "demo-ws-07",
+   "ip": "10.0.0.17",
+   "last_seen": "2026-12-17",
+   "iis": null,
+   "dotnet": [
+    {
+     "version": "4.5.2",
+     "full_version": "4.5.51209"
+    }
+   ]
+  },
+  {
+   "asset_id": "00000000-0000-4000-8000-000000000008",
+   "asset": "demo-iis-08",
+   "ip": "10.0.0.18",
+   "last_seen": "2026-12-17",
+   "iis": true,
+   "dotnet": []
+  }
+ ],
+ "findings": [
+  {
+   "asset_id": "00000000-0000-4000-8000-000000000001",
+   "asset": "demo-web-01",
+   "ip": "10.0.0.11",
+   "plugin_id": 396343,
+   "state": "FIXED",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-09",
+   "fixed_date": "2026-12-14"
+  },
+  {
+   "asset_id": "00000000-0000-4000-8000-000000000001",
+   "asset": "demo-web-01",
+   "ip": "10.0.0.11",
+   "plugin_id": 396258,
+   "state": "FIXED",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-09",
+   "fixed_date": "2026-12-14"
+  },
+  {
+   "asset_id": "00000000-0000-4000-8000-000000000002",
+   "asset": "demo-web-02",
+   "ip": "10.0.0.12",
+   "plugin_id": 396258,
+   "state": "ACTIVE",
+   "first_seen": "2026-12-12",
+   "last_seen": "2026-12-17"
+  },
+  {
+   "asset_id": "00000000-0000-4000-8000-000000000004",
+   "asset": "demo-sql-04",
+   "ip": "10.0.0.14",
+   "plugin_id": 395725,
+   "state": "ACTIVE",
+   "first_seen": "2026-12-12",
+   "last_seen": "2026-12-17"
+  }
+ ],
+ "scores": {
+  "00000000-0000-4000-8000-000000000001": {
+   "acr": 9,
+   "aes": 812
+  },
+  "00000000-0000-4000-8000-000000000002": {
+   "acr": 8,
+   "aes": 701
+  },
+  "00000000-0000-4000-8000-000000000003": {
+   "acr": 6,
+   "aes": 420
+  },
+  "00000000-0000-4000-8000-000000000004": {
+   "acr": 9,
+   "aes": 640
+  },
+  "00000000-0000-4000-8000-000000000005": {
+   "acr": 5,
+   "aes": 550
+  },
+  "00000000-0000-4000-8000-000000000006": {
+   "acr": 3,
+   "aes": 180
+  },
+  "00000000-0000-4000-8000-000000000007": {
+   "acr": 4,
+   "aes": 300
+  },
+  "00000000-0000-4000-8000-000000000008": {
+   "acr": 7,
+   "aes": null
+  }
+ },
+ "mitigation": "As an interim mitigation, set Switch.System.IO.UseLegacyPathHandling to false in the application configuration; setting the ASP.NET target framework to 4.6.2 or later also disables legacy path handling.",
+ "kbs": [
+  "KB5134786",
+  "KB5137282",
+  "KB5137284",
+  "KB5137285",
+  "KB5137286",
+  "KB5137287",
+  "KB5137288",
+  "KB5137289",
+  "KB5137290",
+  "KB5137295",
+  "KB5137297",
+  "KB5137299",
+  "KB5138063"
+ ],
+ "notes": [
+  "DEMO DATA \u2014 fictional assets"
+ ]
+}
